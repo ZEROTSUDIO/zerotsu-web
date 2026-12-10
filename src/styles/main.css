@@ -1,0 +1,224 @@
+@import './zerotsudios.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════
+   ZEROTSU STUDIOS // TECH-HUD HERO BANNER SYSTEM
+   Faithful web translation of the 1920x1080 Studio Master Banner
+   ══════════════════════════════════════════════════════════ */
+
+.hero-hud {
+  position: relative;
+  background: linear-gradient(135deg, #fcfbff 0%, #f4f1fa 52%, #eee7fc 100%);
+  border-bottom: 2px solid #0a090d;
+  overflow: hidden;
+}
+
+/* Subtle diagonal light beams */
+.hero-hud-beam-left {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(192, 107, 240, 0.03) 45%, transparent 65%);
+  clip-path: polygon(0 0, 44% 0, 18% 100%, 0 100%);
+}
+
+.hero-hud-beam-right {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(315deg, rgba(124, 58, 237, 0.07) 0%, rgba(192, 107, 240, 0.025) 50%, transparent 72%);
+  clip-path: polygon(68% 0, 100% 0, 100% 72%, 52% 100%);
+}
+
+/* Subtle flank dot grids */
+.hero-dot-grid {
+  position: absolute;
+  top: 76px;
+  bottom: 76px;
+  width: 140px;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(124, 58, 237, 0.24) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+/* Mirrored diagonal corner HUD blades */
+.hero-blade-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-blade-tl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a0812 0%, #1b0e33 100%);
+  clip-path: polygon(0 0, 74% 0, 0 74%);
+}
+.hero-blade-tl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #5b1aa0 0%, #7c3aed 55%, #c06bf0 100%);
+  clip-path: polygon(74% 0, 88% 0, 0 88%, 0 74%);
+}
+
+.hero-blade-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 115px;
+  height: 115px;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-blade-tr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, #0a0812 0%, #1b0e33 100%);
+  clip-path: polygon(22% 0, 100% 0, 100% 78%);
+}
+.hero-blade-tr::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, #5b1aa0 0%, #7c3aed 55%, #c06bf0 100%);
+  clip-path: polygon(8% 0, 22% 0, 100% 78%, 100% 92%);
+}
+
+/* Top-left angled chevron ticks (/////) */
+.hero-chevrons {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.hero-chevrons span {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background: linear-gradient(180deg, #7c3aed, #c06bf0);
+  transform: skewX(-22deg);
+}
+
+/* Centered faint ZE watermark */
+.hero-watermark {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 86vw);
+  height: auto;
+  opacity: 0.065;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* Wing dividers around CODE ✦ CREATE ✦ INNOVATE */
+.hero-wing-left {
+  height: 2px;
+  flex: 1;
+  max-width: 140px;
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0) 0%, rgba(124, 58, 237, 0.78) 100%);
+}
+.hero-wing-right {
+  height: 2px;
+  flex: 1;
+  max-width: 140px;
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.78) 0%, rgba(124, 58, 237, 0) 100%);
+}
+
+/* Chamfered White 6-Service HUD Dock */
+.hero-service-dock {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #d5c5f8;
+  box-shadow: 0 10px 30px -12px rgba(91, 26, 160, 0.16);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+.hero-service-dock::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #5b1aa0, #c06bf0);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.hero-service-dock::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 16px;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #5b1aa0, #c06bf0);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-service-item {
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.hero-service-item:hover {
+  background-color: #f4f1fa;
+}
+.hero-service-item:hover .hero-service-icon {
+  background-color: #7c3aed;
+  color: #ffffff;
+  border-color: #0a090d;
+  transform: translateY(-2px);
+}
+.hero-service-icon {
+  transition: all 0.16s ease;
+}
+
+/* Bottom Dark Obsidian HUD Footer Strip */
+.hero-hud-footer {
+  position: relative;
+  background: linear-gradient(90deg, #0a0812 0%, #140c24 55%, #0a0812 100%);
+  border-top: 4px solid #7c3aed;
+}
+
+.hero-slash-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+}
+.hero-slash-divider span:first-child {
+  display: block;
+  width: 14px;
+  height: 100%;
+  min-height: 44px;
+  background: linear-gradient(180deg, #c06bf0, #7c3aed);
+  transform: skewX(-24deg);
+}
+.hero-slash-divider span:last-child {
+  display: block;
+  width: 6px;
+  height: 100%;
+  min-height: 44px;
+  background: #ddd6fe;
+  opacity: 0.85;
+  transform: skewX(-24deg);
+}
+
+@media (max-width: 767px) {
+  .hero-blade-tl {
+    width: 82px;
+    height: 82px;
+  }
+  .hero-blade-tr {
+    width: 68px;
+    height: 68px;
+  }
+}
