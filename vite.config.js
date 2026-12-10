@@ -37,6 +37,7 @@ export default defineConfig({
         layanan: resolve(__dirname, 'layanan.html'),
         portofolio: resolve(__dirname, 'portofolio.html'),
         kontak: resolve(__dirname, 'kontak.html'),
+        notFound: resolve(__dirname, '404.html'),
       },
     },
   },
