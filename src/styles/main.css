@@ -222,3 +222,26 @@
     height: 68px;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   ZEROTSU STUDIOS // SECTION BANDS & CASE STUDY DOSSIER MODAL
+   ══════════════════════════════════════════════════════════ */
+
+.section-band-dim {
+  position: relative;
+  background-color: #f4f1fa;
+  border-top: 2px solid #0a090d;
+  border-bottom: 2px solid #0a090d;
+}
+
+.modal-box.modal-box-lg {
+  max-width: 760px;
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-body-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
